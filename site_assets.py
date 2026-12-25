@@ -54,13 +54,15 @@ def generate(s,graph,en):
         gallery,front,note=studio.gallery(m,slug,img)
         prompt=['uv.lede','laser.lede','proc.s1p','proc.s1p','foil.lede'][m['group']]
         if slug=='294' or 'UV' not in en_name and m['group']==0:prompt='proc.s1p'
+        if m['key']=='shop.sx25t':prompt='models.sx25'
         if note:prompt='studio.'+slug
         intro=f'<p data-key="{prompt}">{h(en[prompt])}</p>'
         chat='https://wa.me/8613585759870?text='+quote(en['shop.wamsg'].replace('{name}',en_name)+'\n'+url)
         label=GROUPS[m['group']]
         sections[m['group']].append(f'- [{en_name}]({url})')
         title=h(en_name+' | 31°')
-        desc=h(en_name+' — '+label+'. '+en['q.lede'])
+        summary=en[prompt] if prompt=='models.sx25' or note else en['q.lede']
+        desc=h(en_name+' — '+label+'. '+summary)
         fields=[];properties=[]
         for k,v in m['facts'].items():
             a,b=(catalog['terms'].get(t,t) for t in (k,v))
@@ -73,7 +75,7 @@ def generate(s,graph,en):
         if links:
             table+='<aside id="resources"><h2>Related resources</h2><ul>'+links+'</ul></aside>'
         prod={'@type':'Product','@id':url+'#product','url':url,'image':BASE+front,'name':en_name,'category':label,
-              'description':en_name+'. '+en['q.lede'],'manufacturer':{'@id':graph[0]['@id']},'brand':{'@type':'Brand','name':'31°'}}
+              'description':en_name+'. '+summary,'manufacturer':{'@id':graph[0]['@id']},'brand':{'@type':'Brand','name':'31°'}}
         if properties:prod['additionalProperty']=properties
         structured=pack({'@context':'https://schema.org','@graph':[graph[0],prod]})
         state=pack({'zh':m['zh'],'fields':list(m['facts'].items()),'version':i18n})
@@ -94,7 +96,9 @@ def generate(s,graph,en):
 <a data-home data-key="cart.add" href="/?model={slug}&amp;action=cart#catalog">{h(en['cart.add'])}</a></nav><a id="chat" href="{h(chat)}" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a>
 {table}<details><summary data-key="faq.q7">{h(en['faq.q7'])}</summary><p data-key="faq.a7">{h(en['faq.a7'])}</p></details>
 <details><summary data-key="faq.q2">{h(en['faq.q2'])}</summary><p data-key="faq.a2">{h(en['faq.a2'])}</p></details>
-<details><summary data-key="faq.q3">{h(en['faq.q3'])}</summary><p data-key="faq.a3">{h(en['faq.a3'])}</p></details></section></main>
+<details><summary data-key="faq.q3">{h(en['faq.q3'])}</summary><p data-key="faq.a3">{h(en['faq.a3'])}</p></details>
+<details><summary data-key="faq.q4">{h(en['faq.q4'])}</summary><p data-key="faq.a4">{h(en['faq.a4'])}</p></details>
+<details><summary data-key="faq.q8">{h(en['faq.q8'])}</summary><p data-key="faq.a8">{h(en['faq.a8'])}</p></details></section></main>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><div></div></dialog>
 <footer><a data-home data-key="shop.eyebrow" href="/?model={slug}#catalog">{h(en['shop.eyebrow'])}</a><a href="{SITE+m['path']}" lang="zh">中文官网 ↗</a></footer>
 <script id="machine" type="application/json">{state}</script><script src="/product.js?v={assets[1]}"></script></body></html>
