@@ -40,10 +40,7 @@
   $('meta[property="og:url"]').content=href;
   document.querySelectorAll('[data-key]').forEach(n=>n.textContent=d[n.dataset.key]);
   document.querySelectorAll('a[data-home]').forEach(n=>{const u=new URL(n.href);u.searchParams.set('lang',lang);n.href=u});
-  if(zh){
-    $('h1').textContent=data.zh;
-    if(data.note){$('#feature').lang=lang;$('#feature').textContent=data.note}
-  }
+  if(zh)$('h1').textContent=data.zh;
   const chat=new URL($('#chat').href);
   chat.searchParams.set('text',d['shop.wamsg'].replace('{name}',$('h1').textContent)+'\n'+href);
   $('#chat').href=chat;
