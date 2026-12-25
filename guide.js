@@ -1296,13 +1296,19 @@ function createGuide({t, language, products, add, names}) {
   };
   function machine(m){
     const card=make('article',null,'guide-machine');
-    const top=link(site+m.path,'','guide-photo');
+    const slug=m.path.split('/').pop().slice(0,-5);
+    const href='/products/'+slug+'.html'+(language()==='en'?'':'?lang='+language());
+    const top=link(href,'','guide-photo');
+    card.dataset.slug=slug;
     const image=make('img');image.src=photo(m);image.alt=m.en;image.loading='lazy';image.decoding='async';
     image.addEventListener('error',()=>{image.hidden=true;top.textContent=name(m)},{once:true});
-    top.append(image);
+    image.width=540;image.height=400;top.append(image);
     const heading=make('h3',name(m));heading.dir='auto';
+    heading.replaceChildren(link(href,name(m),'guide-permalink'));
     const row=make('div',null,'guide-row');
-    const proof=make('button',words(32),'guide-proof');
+    const missing=!Object.keys(m.facts||{}).length;
+    const proof=make('button',missing?t('spec.request'):words(32),'guide-proof');
+    if(missing){proof.dataset.specRequest='1';row.classList.add('guide-request')}
     proof.type='button';proof.dataset.proof=m.key;proof.dataset.line=m.key==='cn.294'?'printing':lines[m.group];
     proof.dataset.source=site+m.path;
     const cart=make('button',t('cart.add'),'guide-cart');
@@ -1320,10 +1326,11 @@ function createGuide({t, language, products, add, names}) {
       for(const [key,value] of Object.entries(m.facts)){
         const tr=make('tr');
         for(const [tag,text] of [['th',key],['td',value]]){
-          const label=cn?text:catalog.terms[text]||text;
+          const override=t('specTerms')?.[text];
+          const label=cn?text:override||catalog.terms[text]||text;
           const cell=make(tag,label);
           cell.dir='auto';
-          cell.lang=/[一-鿿]/.test(label)?'zh':'en';
+          cell.lang=cn?'zh':override?language():/[一-鿿]/.test(label)?'zh':'en';
           if(tag==='th')cell.scope='row';
           tr.append(cell);
         }
@@ -1382,7 +1389,7 @@ function createGuide({t, language, products, add, names}) {
         [title('最新活动','Events'),site+'/?list_17/']]],
       [words(26),[
         [words(26),site+'/?about_22/'],
-        [words(26)+' · WhatsApp',chat('Distribution and OEM / ODM')],
+        [words(26)+' · OEM','#distributor'],
         [words(16),visit],
         [words(34),site+'/?about_23/'],
         [title('售前选型指南','Pre-sales guide'),site+'/?list_26/'],
@@ -1478,5 +1485,32 @@ function createGuide({t, language, products, add, names}) {
   more.onclick=()=>{const prev=count;count+=pageSize;render();panel.children[prev]?.querySelector('a')?.focus({preventScroll:true})};
   localize();
   route();
-  return {localize,unpriced,name:key=>name(byKey.get(key)),price:()=>words(29)};
+  let restoring=false;
+  function restore(slug,action){
+    const m=catalog.machines.find(x=>x.path.split('/').pop()===slug+'.html');
+    if(!m)return;
+    restoring=true;
+    tab=0;group.value=search.value='';count=Math.ceil((catalog.machines.indexOf(m)+1)/pageSize)*pageSize;render();
+    const item=panel.children[catalog.machines.indexOf(m)];
+    const detail=item.querySelector('details');
+    if(detail)detail.open=true;
+    item.scrollIntoView({block:'center'});
+    if(action==='proof'||action==='cart')item.querySelector(action==='proof'?'.guide-proof':'.guide-cart').click();
+    const u=new URL(location.href);u.searchParams.delete('action');history.replaceState(null,'',u);
+    restoring=false;
+  }
+  panel.addEventListener('toggle',e=>{
+    const card=e.target.closest?.('[data-slug]');
+    if(restoring||!card||!panel.contains(card))return;
+    const u=new URL(location.href);
+    if(e.target.open)u.searchParams.set('model',card.dataset.slug);
+    else if(u.searchParams.get('model')===card.dataset.slug)u.searchParams.delete('model');
+    history.replaceState(null,'',u);
+  },true);
+  function clearRoute(){
+    const u=new URL(location.href);u.searchParams.delete('model');u.searchParams.delete('action');history.replaceState(null,'',u);
+  }
+  search.addEventListener('input',clearRoute);group.addEventListener('change',clearRoute);
+  document.querySelectorAll('#guideTabs button,[data-directory]').forEach(b=>b.addEventListener('click',clearRoute));
+  return {localize,restore,unpriced,sourceFor:key=>byKey.has(key)?site+byKey.get(key).path:null,name:key=>name(byKey.get(key)),price:()=>words(29)};
 }
