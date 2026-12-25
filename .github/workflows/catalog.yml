@@ -1,6 +1,20 @@
 name: 31du product sync
+run-name: ${{ inputs.request_id && format('31du-sync-{0}', inputs.request_id) || '31du manual catalog review' }}
 on:
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: Optional signed admin request
+        required: false
+        type: string
+      delta:
+        description: Approved public titles and resource links
+        required: false
+        type: string
+      signature:
+        description: Request signature
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -29,12 +43,54 @@ jobs:
           python .github/catalog_sync.py --apply | tee "$RUNNER_TEMP/catalog.txt"
           node --check guide.js
           cat "$RUNNER_TEMP/catalog.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate approved public fields
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          PUBLIC_DELTA: ${{ inputs.delta }}
+          DELTA_SIGNATURE: ${{ inputs.signature }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: python .github/review.py
+      - name: Build and check crawlable pages
+        run: |
+          python build.py
+          python tests/catalog_locales.py
+          python tests/catalog_sync_test.py
+          python tests/review_sync.py
+          python tests/assets_sync.py
+          python tests/site_gate.py
+          node --check home.js
+          node --check product.js
+          node --check guide.js
+          node --check inquiry.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test three screen sizes with Lighthouse
+        run: |
+          npm install --prefix qa/lh --ignore-scripts --no-audit --no-fund lighthouse@13.0.1
+          node tests/performance.mjs
+      - name: Preserve Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qa/stage3/*.json
+          if-no-files-found: ignore
+      - name: Export missing specifications for operators
+        uses: actions/upload-artifact@v4
+        with:
+          name: missing-specs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qa/missing-specs-report.json
+          if-no-files-found: error
       - name: Prepare review branch only
+        id: review
         shell: bash
         run: |
           set -euo pipefail
-          git add -- guide.js index.html 'assets/guide-*.webp'
+          git add -- guide.js index.html home.js .github/market.json .github/approved-assets.json catalog-public.json products llms.txt robots.txt sitemap.xml 'assets/guide-*.webp'
+          echo "counts=$(python .github/review.py --summary)" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
+            echo "state=unchanged" >> "$GITHUB_OUTPUT"
             echo "No catalog changes. No branch or deployment created." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -42,4 +98,11 @@ jobs:
           branch="catalog-review-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh official machine records for review"
           git push origin "HEAD:refs/heads/$branch"
+          echo "state=review" >> "$GITHUB_OUTPUT"
           echo "[Review catalog changes]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Return verifiable run result
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-result-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.review.outputs.state }}-${{ steps.review.outputs.counts }}
+          path: catalog-public.json
+          if-no-files-found: error
