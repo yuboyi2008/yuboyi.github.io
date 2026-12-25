@@ -1,0 +1,413 @@
+{
+  "machines": {
+    "339": {
+      "en": "S30 UV Printer"
+    },
+    "338": {
+      "en": "ST70 UV Printer",
+      "key": "shop.st70t"
+    },
+    "333": {
+      "en": "BQA3 Label Printer"
+    },
+    "332": {
+      "en": "LG90 Ricoh UV Printer"
+    },
+    "331": {
+      "en": "SX60Y Desktop Bottle Printer"
+    },
+    "330": {
+      "en": "XA3 UV Printer"
+    },
+    "329": {
+      "en": "HSX25 UV Printer"
+    },
+    "292": {
+      "en": "X45 UV Printer"
+    },
+    "x21-a4-uv-printer": {
+      "en": "31DU-X21 A4 UV Printer",
+      "key": "shop.x21t"
+    },
+    "sx60-conveyor-uv-printer": {
+      "en": "SX60 Conveyor UV Printer"
+    },
+    "uv-bottle-cylinder-printer": {
+      "en": "Desktop UV Cylinder & Bottle Printer"
+    },
+    "9060-high-spray-uv-printer": {
+      "en": "9060 High Spray UV Printer"
+    },
+    "1216-ricoh-uv-printer": {
+      "en": "1216 Ricoh UV Printer"
+    },
+    "x21m-a4-uv-printer": {
+      "en": "31DU-X21M A4 UV Printer",
+      "key": "shop.x21mt"
+    },
+    "h1216-uv-flatbed-printer": {
+      "en": "H1216 Precision UV Flatbed"
+    },
+    "5070-uv-printer": {
+      "en": "5070 UV Printer"
+    },
+    "h360-cylinder-uv-printer": {
+      "en": "H360 Cylinder UV Printer"
+    },
+    "294": {
+      "en": "FA3 A3 Textile Printer"
+    },
+    "80": {
+      "en": "X48 UV Printer"
+    },
+    "79": {
+      "en": "QT Wall Printer"
+    },
+    "75": {
+      "en": "2030 UV Printer",
+      "key": "shop.p2030t"
+    },
+    "71": {
+      "en": "X30 UV Printer"
+    },
+    "70": {
+      "en": "SX60 UV Printer",
+      "key": "shop.sx60t"
+    },
+    "69": {
+      "en": "SX601 UV Printer"
+    },
+    "68": {
+      "en": "1613 UV Printer"
+    },
+    "67": {
+      "en": "SX25 UV Printer",
+      "key": "shop.sx25t"
+    },
+    "z5x-uv-optical-deep-engraving-laser-marker": {
+      "en": "Z5X UV Optical Deep Engraver"
+    },
+    "co2-conveyor-laser-marking-machine": {
+      "en": "CO₂ Conveyor Laser Marker"
+    },
+    "1612-150w-auto-feed-laser-engraving-cutting-machin": {
+      "en": "1612 150W Auto-feed Laser Cutter"
+    },
+    "handheld-uv-laser-marking-machine-5w": {
+      "en": "5W Handheld UV Laser Marker"
+    },
+    "c1-co2-laser-engraving-cutting-machine": {
+      "en": "C1 CO₂ Laser Engraver & Cutter"
+    },
+    "optistart-200-fiber-laser-marking-machine": {
+      "en": "OptiStart-200 Fiber Laser Marker"
+    },
+    "1812-150w-laser-engraving-cutting-machine": {
+      "en": "1812 150W Laser Cutter"
+    },
+    "6080-q-precision-fiber-laser-cutting-machine": {
+      "en": "6080-Q Precision Fiber Laser Cutter"
+    },
+    "3030-a-fiber-laser-cutting-machine": {
+      "en": "3030-A Fiber Laser Cutter"
+    },
+    "1313-sc-fiber-co2-integrated-machine": {
+      "en": "1313-SC Fiber & CO₂ Laser"
+    },
+    "336": {
+      "en": "G33 Cabinet Laser Marker",
+      "key": "hero.s2t"
+    },
+    "90": {
+      "en": "Conveyor Laser Cutter"
+    },
+    "89": {
+      "en": "6090 CO₂ Laser Cutter"
+    },
+    "88": {
+      "en": "Integrated Laser Marker"
+    },
+    "86": {
+      "en": "G23 Portable Deep Engraver"
+    },
+    "85": {
+      "en": "Handheld Laser Marker"
+    },
+    "84": {
+      "en": "Cabinet Laser Marker"
+    },
+    "83": {
+      "en": "Split Laser Marker"
+    },
+    "82": {
+      "en": "Touchscreen Laser Marker"
+    },
+    "81": {
+      "en": "Portable Laser Marker"
+    },
+    "87": {
+      "en": "1530 Fiber Laser Cutter"
+    },
+    "341": {
+      "en": "Dual-head Embroidery Machine · 40 × 50 cm"
+    },
+    "337": {
+      "en": "DTHA3 White Ink Transfer Printer"
+    },
+    "335": {
+      "en": "DTFXA3 Transfer Printer"
+    },
+    "334": {
+      "en": "DTFA3 Transfer Printer"
+    },
+    "328": {
+      "en": "Offset Transfer Printer"
+    },
+    "96": {
+      "en": "35 × 38 Pull-out Heat Press"
+    },
+    "95": {
+      "en": "RZ-04A Heat Press"
+    },
+    "94": {
+      "en": "CM11 Cap Press"
+    },
+    "93": {
+      "en": "Label Heat Press"
+    },
+    "92": {
+      "en": "Mug Press"
+    },
+    "91": {
+      "en": "Multifunction Heat Press"
+    },
+    "229": {
+      "en": "XZ650 · 0.7 m"
+    },
+    "228": {
+      "en": "XZ3200 · 3.2 m"
+    },
+    "227": {
+      "en": "XZ2500 · 2.5 m"
+    },
+    "226": {
+      "en": "XZ2200 · 2.2 m"
+    },
+    "225": {
+      "en": "XZ1900 · 1.9 m"
+    },
+    "224": {
+      "en": "XZ1800 · 1.8 m"
+    },
+    "223": {
+      "en": "XZ1600 · 1.6 m"
+    },
+    "222": {
+      "en": "XZ1300 · 1.3 m"
+    },
+    "340": {
+      "en": "TJ150 Ribbon Foil Printer"
+    },
+    "286": {
+      "en": "8025C Digital Foil Printer"
+    },
+    "221": {
+      "en": "3025 Foil Printer"
+    },
+    "220": {
+      "en": "Bag Foil Printer"
+    },
+    "219": {
+      "en": "320 Ribbon Foil Printer"
+    },
+    "218": {
+      "en": "360C Digital Foil Printer"
+    },
+    "217": {
+      "en": "8025D Digital Foil Printer"
+    },
+    "216": {
+      "en": "8025 Digital Foil Printer"
+    }
+  },
+  "cases": {
+    "/?list_63/": "Metal laser processing",
+    "/?list_64/": "Plastic inkjet printing",
+    "/?list_65/": "Paper and cards",
+    "/?list_66/": "Laser marking",
+    "/?list_67/": "Stone and jade",
+    "/?list_68/": "Metal inkjet printing",
+    "/?list_69/": "Wood engraving",
+    "/?list_70/": "Laser processing on plastics",
+    "/?list_71/": "Flat panel printing",
+    "/?list_72/": "UV DTF transfers",
+    "/?list_73/": "Bottle printing",
+    "/?list_74/": "Laser cutting",
+    "/?list_75/": "Leaf and specimen engraving",
+    "/?list_76/": "Packaging print",
+    "/?list_77/": "Ceramic crafts",
+    "/?list_78/": "Large-format print",
+    "/?list_79/": "Foil stamping",
+    "/?list_80/": "Crystal crafts",
+    "/?list_81/": "Glass processing",
+    "/?list_82/": "Bottle engraving",
+    "/?list_83/": "Cup and mug printing",
+    "/?list_84/": "Relief and deep engraving",
+    "/?list_85/": "3D crystal inner engraving",
+    "/?list_86/": "Tumbler engraving",
+    "/?list_87/": "Food marking",
+    "/?list_88/": "Labels and stickers",
+    "/?list_89/": "Sports equipment",
+    "/?list_90/": "Creative gifts",
+    "/?list_91/": "Industrial nameplates",
+    "/?list_92/": "Nail art and accessories",
+    "/?list_93/": "Games and toys",
+    "/?list_94/": "Office stationery",
+    "/?list_95/": "Laser color on titanium cups",
+    "/?list_96/": "Precision laser processing",
+    "/?list_97/": "Home and wall decor",
+    "/?list_98/": "Market stalls",
+    "/?list_99/": "Embroidery",
+    "/?list_100/": "Micro-engraved jewelry",
+    "/?list_101/": "Stone photo engraving",
+    "/?list_102/": "Eyewear",
+    "/?list_103/": "Consumer electronics",
+    "/?list_104/": "Watches and clocks",
+    "/?list_105/": "Tableware"
+  },
+  "retired": [],
+  "terms": {
+    "设备类型": "Machine type",
+    "适用业务": "Typical jobs",
+    "打印面积": "Print area",
+    "打印高度": "Print height",
+    "喷头配置": "Printheads",
+    "颜色配置": "Ink colors",
+    "打印精度": "Print resolution",
+    "打印速度": "Print speed",
+    "墨盒容量": "Ink capacity",
+    "整机功率": "Power consumption",
+    "喷头方案": "Printhead options",
+    "适用材料": "Materials",
+    "产品型号": "Model",
+    "幅面信息": "Format shown",
+    "应用方向": "Applications",
+    "固化方式": "Curing",
+    "应用材料": "Materials to test",
+    "外观版本": "Finish",
+    "扩展方案": "Optional fixtures",
+    "可参考材料": "Sample materials",
+    "打印效果": "Print sample",
+    "结构特点": "Construction",
+    "产品类型": "Type",
+    "加工方式": "Process",
+    "功率信息": "Power shown",
+    "结构形式": "Configuration",
+    "加工方向": "Uses",
+    "型号": "Model number",
+    "加工幅面": "Working area",
+    "激光功率": "Laser power",
+    "激光类型": "Laser type",
+    "适用电压": "Voltage",
+    "UV打印机": "UV printer",
+    "个性化小件、定制礼品、手机壳、亚克力与文创产品。": "Small custom items, gifts, phone cases, acrylic and souvenirs.",
+    "F1080（默认1个，最多可搭配2个）": "F1080 (one standard, up to two)",
+    "默认6色，可选8色；红黄蓝黑 / 白 / 光油（选配）/ 浅蓝，浅红": "Six colors standard, eight optional. Red, yellow, blue, black, white, optional varnish, light blue and light red.",
+    "500ML，自动供墨、不停机加墨": "500 ml, automatic feed with refilling during operation",
+    "平板类产品打印、样品测试、文创产品上新、门店定制。": "Flatbed printing, sample runs, new gift designs and in-store personalization.",
+    "标签打印设备": "Label printer",
+    "标签贴纸、包装标识、门店周边、轻量化定制订单。": "Stickers, package labels, store merchandise and small custom runs.",
+    "理光喷头方案。具体喷头配置以实际设备方案和报价单为准。": "Ricoh heads. Confirm the configuration in your quotation.",
+    "亚克力、标牌、礼品、文创件、手机壳等材料需通过样品测试确认附着力和效果。": "Test adhesion and finish on acrylic, signs, gifts, souvenirs and phone cases first.",
+    "9060高喷UV打印机": "9060 high-clearance UV printer",
+    "UV平板打印机": "UV flatbed printer",
+    "图中展示9060幅面": "9060 format shown",
+    "电商打样、个性定制、广告标识、礼品加工、多材质短单生产": "E-commerce samples, personalization, signs, gifts and short runs on multiple materials.",
+    "亚克力、PVC、木板、皮革、手机壳、标牌、礼品及其他适合UV工艺测试的材料": "Acrylic, PVC, wood panels, leather, phone cases, signs and gifts. Test samples first.",
+    "1216理光UV打印机": "1216 Ricoh UV printer",
+    "图中展示1216幅面": "1216 format shown",
+    "图中展示理光工业G6，具体配置以实际选型为准": "Ricoh industrial G6 shown. Confirm the selected configuration.",
+    "图中展示UV LED固化": "UV LED curing shown",
+    "PVC、亚克力、木板、皮革、标牌、礼品、包装样品等适合UV工艺测试的材料": "PVC, acrylic, wood panels, leather, signs, gifts and packaging prototypes. Test samples first.",
+    "A4桌面级UV彩色喷墨打印机": "A4 desktop color UV inkjet printer",
+    "黑红款": "Black and red",
+    "手机壳、标牌、广告展示、礼品包装、标签贴纸、文创小件、小批量定制": "Phone cases, signs, displays, gift packaging, stickers, souvenirs and small custom runs.",
+    "可参考平面圆柱夹具、前后卷材进料夹具等应用方案": "Ask about fixtures for flat or cylindrical items and front or rear roll feeding.",
+    "高精度UV平板打印机": "High-precision UV flatbed printer",
+    "潮玩定制、文创礼品、广告标识、包装打样、小批量多材质打印": "Collectibles, custom gifts, signs, packaging proofs and short runs on multiple materials.",
+    "PVC、亚克力、文创礼品、卡片、标牌及其他适合UV工艺测试的材料": "PVC, acrylic, gifts, cards and signs. Test samples first.",
+    "产品图展示理光G5S打印效果样张，具体配置以实际选型为准": "Ricoh G5S print sample shown. Confirm the selected configuration.",
+    "小件定制、样品确认、多材料测试、快速换款业务。": "Small custom items, proof approval, material testing and frequent design changes.",
+    "文创礼品、亚克力、标识标牌、小中批量定制。": "Gifts, acrylic, signs and small to medium production runs.",
+    "标牌、亚克力、装饰板材、广告定制和中等幅面订单。": "Signs, acrylic, decorative panels, advertising and medium-format jobs.",
+    "小件材料测试、门店定制、文创礼品和初期打样。": "Small material tests, in-store customization, gifts and initial proofs.",
+    "31度Z5X": "31° Z5X",
+    "光学深雕紫外打标机": "UV laser marker for optical deep engraving",
+    "高立柱结构，支持飞行打标系统": "Tall column with support for marking on the fly",
+    "包装标识、礼品定制、金属铭牌、电子配件、纸卡标签、多材质打标": "Packaging, custom gifts, metal nameplates, electronics, paper labels and multi-material marking.",
+    "精细标记、深雕效果、LOGO标识、批次信息和材料表面加工。": "Fine marking, deep engraving, logos, batch codes and surface treatment.",
+    "CO2流水线激光打标机": "CO₂ inline laser marker",
+    "流水线在线打标、包装喷码、非金属材料标识": "Inline marking, packaging codes and non-metal marking",
+    "纸箱、纸卡、食品软包装、竹木制品、礼盒包装、农产品包装等适合CO2激光测试的材料": "Cartons, cards, flexible food packaging, bamboo, wood, gift boxes and produce packaging. Test samples first.",
+    "CO2激光打标机": "CO₂ laser marker",
+    "包装日期、批号、LOGO、纸盒、木材、皮革、部分塑料和非金属材料标识。": "Dates, batch numbers and logos on cartons, wood, leather, selected plastics and other non-metals.",
+    "1612激光雕刻切割机": "1612 laser engraver and cutter",
+    "图中展示150W": "150 W shown",
+    "单头自动送料": "Single head with automatic feed",
+    "非金属材料雕刻、切割、裁片、包装和工艺品加工": "Engraving and cutting non-metals, pattern pieces, packaging and crafts.",
+    "广告标牌材料、布料、毛绒玩具面料、皮革鞋材、纸板、纸品、木制品等适合激光工艺测试的材料": "Sign materials, textiles, plush fabric, leather, footwear materials, cardboard, paper and wood. Test samples first.",
+    "激光雕刻切割机": "Laser engraver and cutter",
+    "自动送料切割、布料皮革雕刻切割、广告材料、包装材料和批量加工订单。": "Automatic-feed cutting, fabric and leather engraving, signage, packaging and batch jobs.",
+    "手持紫外激光打标机": "Handheld UV laser marker",
+    "分体式主机 + 手持打标头": "Separate base unit with handheld marking head",
+    "礼品定制、文创周边、铭牌标识、玻璃水晶类样品、精细刻字": "Custom gifts, merchandise, nameplates, glass and crystal samples, and fine lettering.",
+    "现场打标、铭牌标识、礼品LOGO、电子配件和小件精细标记。": "On-site marking, nameplates, gift logos, electronic parts and precision work on small items.",
+    "31度C1": "31° C1",
+    "二氧化碳激光雕刻切割机": "CO₂ laser engraver and cutter",
+    "约62x35cm": "Approx. 62 × 35 cm",
+    "CO2激光": "CO₂ laser",
+    "木制品、亚克力、皮革、纸板、标牌、文创礼品等非金属材料": "Wood, acrylic, leather, cardboard, signs, gifts and other non-metals",
+    "亚克力、木板、皮革、纸板、文创礼品和非金属材料雕刻切割。": "Engraving and cutting acrylic, wood, leather, cardboard, gifts and other non-metals.",
+    "柜式激光打标机": "Cabinet laser marker",
+    "金属LOGO、序列号、铭牌、五金工具、配件标识和批量工业打标。": "Logos on metal, serial numbers, nameplates, hardware, tools, components and batch marking.",
+    "流水式激光切割机": "Conveyor laser cutter",
+    "连续送料切割、布料皮革加工、包装材料、广告材料和批量订单。": "Continuous cutting, fabric, leather, packaging, advertising materials and batch jobs.",
+    "CO2激光切割机": "CO₂ laser cutter",
+    "亚克力切割、木板雕刻、皮革纸板加工、广告标识和礼品定制。": "Cutting acrylic, engraving wood, processing leather and cardboard, signs and custom gifts.",
+    "一体式激光打标机": "Integrated laser marker",
+    "LOGO标识、序列号、铭牌、工具配件、小件金属和礼品标记。": "Logos, serial numbers, nameplates, tools, parts, small metal items and gifts.",
+    "轻便型激光深雕设备": "Lightweight laser deep engraver",
+    "深雕标识、礼品LOGO、铭牌、五金件、小件材料和现场加工。": "Deep marks, gift logos, nameplates, hardware, small items and on-site work.",
+    "手持式激光打标机": "Handheld laser marker",
+    "现场打标、设备铭牌、大件工件、LOGO标识和小批量灵活加工。": "On-site marking, equipment nameplates, large parts, logos and short runs.",
+    "金属件打标、铭牌、工具、配件、序列号和批量工业标识。": "Metal parts, nameplates, tools, components, serial numbers and industrial batch marking.",
+    "分体式激光打标机": "Split laser marker",
+    "金属件、铭牌、小件礼品、工业标识和灵活工位打标。": "Metal parts, nameplates, small gifts, industrial labels and flexible workstations.",
+    "触屏式激光打标机": "Touchscreen laser marker",
+    "LOGO、序列号、铭牌、小件产品、礼品和门店现场打标。": "Logos, serial numbers, nameplates, small items, gifts and in-store marking.",
+    "便携式激光打标机": "Portable laser marker",
+    "移动打标、现场服务、铭牌、礼品LOGO、小件材料和灵活加工。": "Mobile marking, field service, nameplates, gift logos and small items.",
+    "光纤激光切割机": "Fiber laser cutter",
+    "金属板材、钣金加工、工业零件、五金件和批量切割订单。": "Sheet metal, fabrication, industrial parts, hardware and batch cutting.",
+    "绣花与服装定制设备": "Embroidery and garment customization",
+    "服装LOGO、帽子图案、布袋、校服周边、文创布艺和小批量刺绣订单。": "Logos on clothing, caps, bags, school uniforms, textile gifts and short embroidery runs.",
+    "白墨烫画设备": "White ink transfer printer",
+    "T恤、卫衣、帆布袋、帽子、团体服和个性化图案转印。": "T-shirts, hoodies, canvas bags, hats, team wear and custom graphics.",
+    "热转印烫画设备": "Heat transfer equipment",
+    "T恤、帆布袋、抱枕、帽子、文创周边和活动礼品转印。": "T-shirts, canvas bags, cushions, hats, merchandise and event gifts.",
+    "服装图案、袋包图案、活动周边、礼品定制和现场制作。": "Apparel and bag graphics, event merchandise, customized gifts and on-site production.",
+    "柯式烫画设备": "Offset transfer equipment",
+    "服装图案、品牌周边、帆布袋、文创产品和批量热转印订单。": "Apparel graphics, branded merchandise, canvas bags, souvenirs and batch transfers.",
+    "热转印压烫设备": "Heat press",
+    "T恤、帆布袋、抱枕、鼠标垫、活动礼品和小批量定制。": "T-shirts, canvas bags, cushions, mouse pads, event gifts and small custom runs.",
+    "T恤、卫衣、布袋、帽子、活动周边和礼品图案压烫。": "T-shirts, hoodies, fabric bags, caps, event merchandise and gift graphics.",
+    "帽类热转印设备": "Cap heat press",
+    "棒球帽、工作帽、活动帽、社团周边和帽类LOGO转印。": "Baseball caps, work caps, event caps, club merchandise and logo transfers.",
+    "热转印烫标设备": "Label heat press",
+    "服装烫标、洗唛、品牌LOGO、小面积图案和辅料标识。": "Garment labels, care labels, logos, small designs and accessory markings.",
+    "杯类热转印设备": "Mug heat press",
+    "马克杯、陶瓷杯、活动纪念杯、文创礼品杯和小批量定制。": "Mugs, ceramic cups, event souvenirs, gift mugs and small custom runs.",
+    "多功能热转印设备": "Multifunction heat press",
+    "服装、杯子、帽子、袋包、礼品周边和多品类个性化定制。": "Apparel, mugs, hats, bags, gifts and mixed custom orders."
+  }
+}
