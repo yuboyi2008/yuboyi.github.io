@@ -558,5 +558,8 @@
     "激光类型": "Lazer tipi",
     "适用电压": "Voltaj",
     "型号": "Model"
-  }
+  },
+  "studio.x21-a4-uv-printer": "2025 otomatik X21 için yükseklik ölçümü ve baskı kafası korumasını görün. Birkaç geçişle kabartmayı ve hizalamayı kontrol edin.",
+  "studio.68": "Çift raylı 1613 için vakum tablası veya silindir aparatı seçeneklerini numunenizle değerlendirin.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Markalama alanı 90 × 90 mm, hava soğutma ve USB bağlantısı. Lens ve yazılımı doğrulayın."
 }

@@ -539,5 +539,8 @@
     "OEM / ODM",
     "Other"
   ],
-  "specTerms": {}
+  "specTerms": {},
+  "studio.x21-a4-uv-printer": "For the 2025 automatic X21, ask for a height-sensing and printhead protection demonstration. Test repeated passes on your artwork to check relief and alignment.",
+  "studio.68": "For the dual-rail 1613, ask about a vacuum bed for sheet work or a cylindrical fixture for round items. Confirm the options with your sample.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Check your design against the 90 × 90 mm marking field. This air-cooled configuration uses USB. Confirm the lens and software for your order."
 }

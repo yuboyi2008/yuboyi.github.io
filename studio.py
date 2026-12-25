@@ -4,16 +4,6 @@ from PIL import Image
 from html import escape
 import json,re,hashlib
 PINS=json.loads(Path('.github/studio.json').read_bytes())
-NOTES={
- 'x21-a4-uv-printer':(
- 'For the 2025 automatic X21, ask for a height-sensing and printhead protection demonstration. Test repeated passes on your artwork to check relief and alignment.',
- '2025 款全自动 X21 可演示自动测高与喷头防撞。建议用自己的图案测试重复叠印，确认浮雕层次与套印效果。'),
- '68':(
- 'For the dual-rail 1613, ask about a vacuum bed for sheet work or a cylindrical fixture for round items. Confirm the options with your sample.',
- '1613 双导轨版可咨询板材吸风平台或圆柱治具。两者均需结合工件确认选配。'),
- 'optistart-200-fiber-laser-marking-machine':(
- 'Check your design against the 90 × 90 mm marking field. This air-cooled configuration uses USB. Confirm the lens and software for your order.',
- '该配置标刻范围为 90 × 90 mm，风冷，USB 接口。请按图案尺寸确认场镜和软件配置。')}
 def gallery(m,slug,thumb):
     pin=PINS.get(slug)
     shots=[]
@@ -41,4 +31,4 @@ def gallery(m,slug,thumb):
         buttons.append(f'<button type="button" data-full="/{large}" aria-pressed="{str(index==1).lower()}"><img width="{w}" height="{h}" loading="lazy" src="/{small}" alt="{label}"></button>')
     strip='<div class="strip">'+''.join(buttons)+'</div>' if len(shots)>1 else ''
     block=f'<figure><a class="zoom" href="/{first}" target="_blank" rel="noopener">{hero}<span aria-hidden="true">＋</span></a>{strip}</figure>'
-    return block,first,NOTES[slug] if pin else None
+    return block,first,bool(pin)

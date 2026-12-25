@@ -558,5 +558,8 @@
     "激光类型": "Type de laser",
     "适用电压": "Tension",
     "型号": "Modèle"
-  }
+  },
+  "studio.x21-a4-uv-printer": "Sur la X21 automatique 2025, demandez une démonstration de la mesure de hauteur et de la protection de la tête. Vérifiez le relief et le repérage sur plusieurs passages.",
+  "studio.68": "Pour la 1613 à double rail, vérifiez sur échantillon les options de plateau aspirant ou de support pour cylindres.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Champ de marquage de 90 × 90 mm, refroidissement par air et connexion USB. Confirmez la lentille et le logiciel."
 }

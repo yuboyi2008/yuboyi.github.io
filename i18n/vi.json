@@ -558,5 +558,8 @@
     "激光类型": "Loại laser",
     "适用电压": "Điện áp",
     "型号": "Mẫu máy"
-  }
+  },
+  "studio.x21-a4-uv-printer": "Yêu cầu trình diễn đo chiều cao và bảo vệ đầu in trên X21 tự động đời 2025. In nhiều lượt để kiểm tra độ nổi và độ khớp lớp.",
+  "studio.68": "Với 1613 ray đôi, hãy thử tùy chọn bàn hút chân không hoặc gá trụ trên mẫu của bạn.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Vùng khắc 90 × 90 mm, làm mát bằng không khí, kết nối USB. Xác nhận thấu kính và phần mềm."
 }

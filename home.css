@@ -706,3 +706,23 @@
   .float-actions .float-btn:not(.float-quote) span[data-i18n] { display:none; }
   .float-actions .float-btn svg { width: 21px; height: 21px; }
 }
+/* Skip distant layout work while keeping all content in the document and printable. */
+@media screen {
+  #laser,#uv,#printing,#die,#foil,#results,#process,#shop,#why {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto var(--estimate);
+  }
+  #laser{--estimate:2400px} #uv{--estimate:3000px} #printing{--estimate:800px}
+  #die{--estimate:580px} #foil{--estimate:2100px} #results{--estimate:5600px}
+  #process{--estimate:340px} #shop{--estimate:4900px} #why{--estimate:1300px}
+  @media(max-width:900px){
+    #laser{--estimate:2700px} #uv{--estimate:3400px} #printing{--estimate:1060px}
+    #foil{--estimate:2300px} #results{--estimate:8600px} #process{--estimate:550px}
+    #shop{--estimate:6800px} #why{--estimate:1500px}
+  }
+  @media(max-width:560px){
+    #laser{--estimate:3150px} #uv{--estimate:3500px} #printing{--estimate:1200px}
+    #die{--estimate:900px} #foil{--estimate:2700px} #results{--estimate:5800px}
+    #process{--estimate:660px} #shop{--estimate:12500px} #why{--estimate:2000px}
+  }
+}

@@ -558,5 +558,8 @@
     "激光类型": "Tipo de láser",
     "适用电压": "Voltaje",
     "型号": "Modelo"
-  }
+  },
+  "studio.x21-a4-uv-printer": "En la X21 automática de 2025, pide una demostración de la medición de altura y la protección del cabezal. Comprueba el relieve y el registro con varias pasadas.",
+  "studio.68": "Para la 1613 de doble guía, consulta las opciones de mesa de vacío para placas o soporte para cilindros. Confírmalas con tu muestra.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Área de marcado de 90 × 90 mm, refrigeración por aire y conexión USB. Confirma la lente y el software."
 }

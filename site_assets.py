@@ -54,7 +54,8 @@ def generate(s,graph,en):
         gallery,front,note=studio.gallery(m,slug,img)
         prompt=['uv.lede','laser.lede','proc.s1p','proc.s1p','foil.lede'][m['group']]
         if slug=='294' or 'UV' not in en_name and m['group']==0:prompt='proc.s1p'
-        intro=f'<p id="feature" lang="en">{h(note[0])}</p>' if note else f'<p data-key="{prompt}">{h(en[prompt])}</p>'
+        if note:prompt='studio.'+slug
+        intro=f'<p data-key="{prompt}">{h(en[prompt])}</p>'
         chat='https://wa.me/8613585759870?text='+quote(en['shop.wamsg'].replace('{name}',en_name)+'\n'+url)
         label=GROUPS[m['group']]
         sections[m['group']].append(f'- [{en_name}]({url})')
@@ -75,7 +76,7 @@ def generate(s,graph,en):
               'description':en_name+'. '+en['q.lede'],'manufacturer':{'@id':graph[0]['@id']},'brand':{'@type':'Brand','name':'31°'}}
         if properties:prod['additionalProperty']=properties
         structured=pack({'@context':'https://schema.org','@graph':[graph[0],prod]})
-        state=pack({'zh':m['zh'],'fields':list(m['facts'].items()),'version':i18n,'note':note and note[1]})
+        state=pack({'zh':m['zh'],'fields':list(m['facts'].items()),'version':i18n})
         key='sample' if fields else 'spec.request'
         outputs['products/'+slug+'.html']=f"""<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
