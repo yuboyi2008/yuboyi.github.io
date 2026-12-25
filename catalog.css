@@ -25,6 +25,9 @@
 .shop-body .proof{background:transparent;color:var(--red);border:1px solid currentColor;border-radius:24px;min-block-size:44px;padding:9px 10px;margin-block-start:10px;font-size:14px;font-weight:600}
 .proof:hover{background:#fee}
 .quote>.btn-primary{margin-block-start:24px}
+.quote>[data-distributor]{margin:12px 8px 0;max-inline-size:calc(100% - 16px)}
+.receipt p{overflow-wrap:anywhere;unicode-bidi:plaintext}
+.receipt[data-state=pending]{background:#f4f4f4}
 body:has(dialog[open]){overflow:hidden}
 #quoteDialog{background:#fff;color:var(--ink);inline-size:min(740px,96vw);max-block-size:92dvh;overscroll-behavior:contain;border:0;border-radius:18px;margin:auto;padding:0 24px 24px;text-align:start}
 #quoteDialog::backdrop{background:rgb(0 0 0 / .65)}
