@@ -46,6 +46,10 @@ for model in doc.find_class('model'):
     key=model.xpath('./p/@data-i18n')[0]
     if key in ('models.sx60','models.st70','models.sx25','models.x21','models.g33'):continue
     if code=='Bottle': code='<span data-i18n="sub.bot.t"></span>'
+    if 'model-detail' in model.classes:
+        href=html.escape(model.get('href'),quote=True)
+        title='<span data-i18n="ref.pouch"></span>' if key=='studio.220' else html.escape(code)
+        code=f'<a href="{href}" class="model-jump">{title}</a>'
     rows.append(f'<tr><th scope="row" dir="auto">{code}</th><td data-i18n="{key}"></td></tr>')
 for n in [9,23,24,25,26]:
     rows.append(f'<tr><th scope="row" data-i18n="hero.m{n}t"></th><td data-i18n="hero.m{n}c"></td></tr>')

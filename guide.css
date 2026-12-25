@@ -78,3 +78,5 @@
  .nav-links>a[href="#catalog"]{white-space:normal;text-align:center;line-height:1.15;overflow-wrap:anywhere}
 }
 @media(max-width:360px){.nav-links>a[href="#catalog"]{font-size:11px}.nav-in{padding-inline:7px;gap:5px}}
+
+.guide-machine .guide-use{font-size:14px;line-height:1.5;color:#42434a;margin:0 0 16px;text-align:start}

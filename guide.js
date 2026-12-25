@@ -1317,7 +1317,8 @@ function createGuide({t, language, products, add, names}) {
     const foot=make('div',null,'guide-foot');
     foot.append(make('span',groups()[m.group]),link(site+m.path,words(10)+(language()==='zh'?'':' · 中文')+' ↗'));
     card.append(top,foot,heading);
-    if(m.key==='shop.sx25t')card.append(make('p',t('models.sx25')));
+    const use=t('studio.'+slug)||(m.key==='shop.sx25t'&&t('models.sx25'));
+    if(use)card.append(make('p',use,'guide-use'));
     if(m.facts && Object.keys(m.facts).length){
       const details=make('details',null,'guide-spec');
       const summary=make('summary',words(10));
@@ -1438,7 +1439,7 @@ function createGuide({t, language, products, add, names}) {
         'cn.68':'boards panels 板材'
       };
       const facts=Object.values(m.facts||{});
-      return [m.en,m.zh,groups()[m.group],uses[m.key]||'',...related[m.group],...facts,
+      return [m.en,m.zh,groups()[m.group],uses[m.key]||'',t('studio.'+m.path.split('/').pop().slice(0,-5))||'',...related[m.group],...facts,
         ...facts.map(v=>catalog.terms[v]||'')].some(x=>norm(x).includes(term));
     }):catalog.cases.filter(([path,zh,en])=>[zh,en].some(x=>norm(x).includes(term)));
     $('guideCount').textContent=rows.length||words(8);

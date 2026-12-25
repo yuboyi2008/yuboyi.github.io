@@ -4,6 +4,8 @@
  const zoom=$('.zoom'),view=$('#view'),dialog=$('dialog'),strip=[...document.querySelectorAll('.strip button')];
  function choose(button){
   for(const other of strip)other.setAttribute('aria-pressed',String(other===button));
+  const caption=$('figcaption');
+  if(caption)caption.hidden=!button.hasAttribute('data-packing');
   zoom.href=button.dataset.full;
   view.removeAttribute('srcset');
   view.src=zoom.href;view.alt=button.firstElementChild.alt;
@@ -45,7 +47,7 @@
   chat.searchParams.set('text',d['shop.wamsg'].replace('{name}',$('h1').textContent)+'\n'+href);
   $('#chat').href=chat;
   document.title=$('h1').textContent+' | 31°';
-  document.querySelectorAll('tbody tr').forEach((row,i)=>[...row.cells].forEach((c,j)=>{
+  document.querySelectorAll('table:not(.ref-config) tbody tr').forEach((row,i)=>[...row.cells].forEach((c,j)=>{
    const term=data.fields[i][j];
    if(zh||d.specTerms[term])c.textContent=zh?term:d.specTerms[term];
    else c.lang='en';
