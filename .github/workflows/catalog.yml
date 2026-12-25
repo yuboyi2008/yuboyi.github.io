@@ -20,7 +20,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install catalog reader
-        run: python -m pip install --only-binary=:all: requests==2.32.5 lxml==6.0.2 pillow==12.2.0
+        run: |
+          python -m pip install --only-binary=:all: requests==2.32.5 lxml==6.0.2 pillow==12.2.0
       - name: Compare public CMS with the international catalog
         shell: bash
         run: |
