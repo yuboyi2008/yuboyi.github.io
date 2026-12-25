@@ -54,6 +54,10 @@ for m,record in zip(machines,public['machines'],strict=True):
     assert record==dict(id=slug,**{k:m[k] for k in ('path','zh','en','digest','key','facts')})
     doc,graph=validate(f,base+f)
     assert doc.xpath('//aside[@id="resources"]//a/@href')==[a['url'] for a in resources.get(slug,[])]
+    if m['key']=='shop.sx25t':
+        assert doc.xpath('//p[@data-key="models.sx25"]') and 'Large-format' in graph[1]['description']
+    for k in ['faq.a4','faq.a8']:
+        assert doc.xpath('//details/p[@data-key=$key]',key=k)
     prod=graph[1]
     assert prod['@type']=='Product' and prod['name']==m['en'] and prod['url']==base+f
     rows=[[c.text_content() for c in row] for row in doc.xpath('//table/tbody/tr')]

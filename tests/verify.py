@@ -11,11 +11,17 @@ en=langs['en']
 assert len(langs)==19 and all(d.keys()==en.keys() for d in langs.values())
 for l,d in langs.items():
  assert '31 Degree Technology' in d['hero.over'] and '31°' in d['why.h2'],l
+ assert 'W/N' not in str(d) and 'T/T' in d['faq.a8'] and 'UV' in d['models.sx25'],l
+ assert d['hero.m7c']==d['models.sx25'] and d['n.why']!=d['why.h2'],l
  for key,v in en.items():
   if not isinstance(v,str):continue
-  for model in re.findall(r'31DU-X21M?|SX60|6090|ST70|G33|X21M?|SX25|2513|2030|1613|8025D|FNL-630|W/N',v):
+  for model in re.findall(r'31DU-X21M?|SX60|6090|ST70|G33|X21M?|SX25|2513|2030|1613|8025D|FNL-630',v):
    assert model in d[key],(l,key,model)
 doc=html.fromstring(read('index.html'))
+assert len(doc.xpath('//*[@id="why"]'))==len(doc.find_class('why-grid'))==1
+assert len(doc.xpath('//div[@class="shop-price" and @data-i18n="shop.refTag"]'))==19
+assert len(doc.xpath('//a[@href="https://wa.me/8617320659068"]'))>=2
+assert not re.search(r'W/N|W%2FN|\$3,000|CART_PRICE|3-year warranty included|Reference price',read('index.html')+read('home.js'),re.I)
 graph=json.loads(doc.xpath('//head/script[@type="application/ld+json"]')[0].text)['@graph']
 assert len([a for a in graph if a['@type']=='Product'])==19
 assert graph[0]['@type']=='Organization' and graph[-1]['@type']=='FAQPage'

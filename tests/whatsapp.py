@@ -52,7 +52,7 @@ def run(pw):
    images=p.evaluate('''async()=>{const imgs=[...document.images].filter(i=>i.hasAttribute("src"));
    const done=await Promise.allSettled(imgs.map(i=>{i.loading="eager";return i.decode()}));
    return [imgs.length,new Set(imgs.map(i=>i.src)).size,done.filter(x=>x.status==="rejected").length]}''')
-   assert images==[104,102,0],(images,bad)
+   assert images==[106,104,0],(images,bad)
    print('Image decode',images,flush=True)
   def submit(form,parts):
    box=loc(form)
@@ -64,6 +64,7 @@ def run(pw):
    expect(box.locator('.receipt')).to_have_attribute('data-state','draft')
    assert all(part in drafts[-1] for part in parts),(parts,drafts[-1])
    assert 'RFQ-' not in box.inner_text()
+   assert 'W/N' not in drafts[-1] and '$3,000' not in drafts[-1]
   loc('.nav-cta').click()
   loc('#fType').select_option('uv');loc('#fDesign').fill('A&B + 玻璃');loc('#fQty').fill('3')
   submit('#quoteForm',['Quote','3','A&B + 玻璃','Glass'])
@@ -74,9 +75,11 @@ def run(pw):
   loc('#quoteClose').click()
   loc('[data-add="shop.x21mt"]').click();loc('#cartClose').click()
   loc('[data-add="shop.wn2t"]').click();loc('#cartItems [aria-label="Increase quantity"]').first.click()
+  expect(loc('#cartTotal')).to_have_text('Price on request')
+  assert '$' not in loc('#cartDrawer').inner_text()
   loc('#coMaterial').fill('Acrylic');loc('#coMessage').fill('Logo + sample')
   assert not loc('.pay-opts').is_visible()
-  submit('#coForm',['Cart','31DU-X21M','× 2','W/N','× 1','Acrylic','Logo + sample'])
+  submit('#coForm',['Cart','31DU-X21M','× 2','31° Optical Deep Engraver — 2 Series','× 1','Acrylic','Logo + sample'])
   p.screenshot(path=folder/f'{width}-cart.png')
   assert len(drafts)==3 and not bad,bad
   report.append(dict(width=width,locales=19 if width==1440 else 4,drafts=len(drafts),errors=bad,images=images if width==1440 else None))
