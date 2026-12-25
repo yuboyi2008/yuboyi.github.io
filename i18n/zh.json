@@ -539,5 +539,8 @@
     "OEM / ODM",
     "其他"
   ],
-  "specTerms": {}
+  "specTerms": {},
+  "studio.x21-a4-uv-printer": "2025 款全自动 X21 可演示自动测高与喷头防撞。建议用自己的图案测试重复叠印，确认浮雕层次与套印效果。",
+  "studio.68": "1613 双导轨版可咨询板材吸风平台或圆柱治具。两者均需结合工件确认选配。",
+  "studio.optistart-200-fiber-laser-marking-machine": "该配置标刻范围为 90 × 90 mm，风冷，USB 接口。请按图案尺寸确认场镜和软件配置。"
 }

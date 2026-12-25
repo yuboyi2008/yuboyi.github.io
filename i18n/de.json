@@ -558,5 +558,8 @@
     "激光类型": "Lasertyp",
     "适用电压": "Spannung",
     "型号": "Modell"
-  }
+  },
+  "studio.x21-a4-uv-printer": "Lassen Sie sich beim Automatikmodell X21 von 2025 die Höhenmessung und den Druckkopfschutz zeigen. Prüfen Sie Relief und Passgenauigkeit mit mehreren Durchgängen.",
+  "studio.68": "Für die 1613 mit Doppelführung sind Vakuumtisch und Rundkörperhalterung optional. Klären Sie die Auswahl anhand Ihres Musters.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Markierfeld 90 × 90 mm, Luftkühlung und USB. Bitte Objektiv und Software vor der Bestellung bestätigen."
 }

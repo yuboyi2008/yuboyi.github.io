@@ -558,5 +558,8 @@
     "激光类型": "Typ lasera",
     "适用电压": "Napięcie",
     "型号": "Model"
-  }
+  },
+  "studio.x21-a4-uv-printer": "Poproś o pokaz pomiaru wysokości i ochrony głowicy w automatycznym modelu X21 z 2025 roku. Sprawdź relief i spasowanie warstw po kilku przejściach.",
+  "studio.68": "Dla modelu 1613 z podwójną prowadnicą sprawdź na próbce opcjonalny stół podciśnieniowy lub uchwyt do cylindrów.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Pole znakowania 90 × 90 mm, chłodzenie powietrzem i USB. Potwierdź obiektyw i oprogramowanie."
 }

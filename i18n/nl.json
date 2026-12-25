@@ -558,5 +558,8 @@
     "激光类型": "Lasertype",
     "适用电压": "Spanning",
     "型号": "Model"
-  }
+  },
+  "studio.x21-a4-uv-printer": "Vraag voor de automatische X21 uit 2025 een demonstratie van de hoogtemeting en printkopbeveiliging. Controleer reliëf en uitlijning met meerdere drukgangen.",
+  "studio.68": "Test voor de 1613 met dubbele geleiding de opties voor een vacuümtafel of cilinderhouder met uw proefstuk.",
+  "studio.optistart-200-fiber-laser-marking-machine": "Markeerveld 90 × 90 mm, luchtkoeling en USB. Controleer de lens en software."
 }
