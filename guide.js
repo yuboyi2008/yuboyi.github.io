@@ -1317,6 +1317,7 @@ function createGuide({t, language, products, add, names}) {
     const foot=make('div',null,'guide-foot');
     foot.append(make('span',groups()[m.group]),link(site+m.path,words(10)+(language()==='zh'?'':' · 中文')+' ↗'));
     card.append(top,foot,heading);
+    if(m.key==='shop.sx25t')card.append(make('p',t('models.sx25')));
     if(m.facts && Object.keys(m.facts).length){
       const details=make('details',null,'guide-spec');
       const summary=make('summary',words(10));
@@ -1433,6 +1434,7 @@ function createGuide({t, language, products, add, names}) {
         'hero.s2t':'crystal gifts 水晶 礼品',
         'shop.sx60t':'glass acrylic 玻璃 亚克力',
         'shop.x21mt':'cases gifts 手机壳 礼品',
+        'shop.sx25t':t('models.sx25')+' boards panels signage 板材 标牌 大幅面',
         'cn.68':'boards panels 板材'
       };
       const facts=Object.values(m.facts||{});
