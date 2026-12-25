@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import time
 from urllib.parse import urljoin
 import warnings
 
@@ -36,6 +37,18 @@ def digest(data):
 
 
 def read(path):
+    # urllib3 retries the request, but cannot resume a streamed response after headers.
+    # Discard incomplete bytes and restart a bounded number of times on a broken stream.
+    for attempt in range(3):
+        try:
+            return _read_once(path)
+        except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ContentDecodingError):
+            if attempt == 2:
+                raise
+            time.sleep(0.5 * (2 ** attempt))
+
+
+def _read_once(path):
     require(PRODUCT.fullmatch(path) or re.fullmatch(r'/\?list_\d+/', path)
             or (IMAGE.fullmatch(path) and '..' not in path), 'Unexpected source path')
     with requests.Session() as session:
@@ -123,6 +136,17 @@ def thumbnail(data):
         return buf.getvalue()
 
 
+def detail_photo(data):
+    with Image.open(BytesIO(data), formats=['PNG','JPEG','WEBP']) as image:
+        if image.width <= 540 and image.height <= 400:
+            return None
+        image = ImageOps.exif_transpose(image)
+        image.thumbnail((1600,1600), Image.Resampling.LANCZOS)
+        out = BytesIO()
+        image.convert('RGBA').save(out,'WEBP',quality=89,method=5)
+        return out.getvalue()
+
+
 def unique(pairs):
     obj = {}
     for k, v in pairs:
@@ -186,6 +210,11 @@ def plan(root, fetch=read):
             if filename not in files:
                 with Image.open(root/filename) as im:
                     im.verify()
+            hd = f'assets/guide-{photo}-hd.webp'
+            if not (root/hd).exists() and hd not in files:
+                large = detail_photo(raw)
+                if large:
+                    files[hd] = large
             en = english(row, rule)
             require(isinstance(en, str) and 0 < len(en.strip()) <= 150, 'Invalid name ' + slug)
             m = dict(key=key, group=row['group'], en=en, zh=row['zh'], path=row['path'],
@@ -226,6 +255,14 @@ def plan(root, fetch=read):
     return changed, report
 
 
+def missing_specs(script):
+    data = json.loads(BLOCK.search(script)[1])
+    missing = [{'id': PRODUCT.fullmatch(m['path'])[2], 'name': m['zh'], 'url': SITE+m['path']}
+               for m in data['machines'] if not m['facts']]
+    return {'catalogSha256':digest(BLOCK.search(script)[1].encode()), 'total':len(data['machines']),
+            'count':len(missing), 'items':missing}
+
+
 def apply(root, changes):
     # All validation completes before any changes. Publish assets before the entry point.
     for name, data in changes.items():
@@ -233,6 +270,14 @@ def apply(root, changes):
         temp = dest.with_suffix(dest.suffix + '.part')
         temp.write_bytes(data)
         temp.replace(dest)
+    # QA output is intentionally excluded from the public catalog diff and Git staging.
+    report = root/'qa/missing-specs-report.json'
+    report.parent.mkdir(exist_ok=True)
+    content = json.dumps(missing_specs((root/'guide.js').read_text('utf8')),ensure_ascii=False,indent=2).encode()
+    if not report.exists() or report.read_bytes()!=content:
+        tmp = report.with_suffix('.json.part')
+        tmp.write_bytes(content)
+        tmp.replace(report)
 
 
 if __name__ == '__main__':
