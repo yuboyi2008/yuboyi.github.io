@@ -4,6 +4,13 @@ function connectInquiries({ t, language, cart, names, fillMaterials }) {
   const el = id => document.getElementById(id);
   const value = id => el(id).value.trim();
   const dialog = el('quoteDialog'), quote = el('quoteForm'), checkout = el('coForm');
+  const material = el('fMaterial');
+  const requestMaterial=document.createElement('input');
+  requestMaterial.id='proofMaterial';
+  requestMaterial.maxLength=200;
+  requestMaterial.hidden=true;
+  material.after(requestMaterial);
+  let source='';
   const widgets = new Map();
   let product = '', turnstileReady;
   const API = window.QUOTE_API_URL || '/api/quote';
@@ -34,10 +41,10 @@ function connectInquiries({ t, language, cart, names, fillMaterials }) {
       [el('fCraft').selectedOptions[0].textContent, el('fType').selectedOptions[0].textContent, value('fDesign')];
     return {
       name:value(prefix+'Name'),email:directWhatsApp?'':value(prefix+'Email'),whatsapp:directWhatsApp?'':value(prefix+'Whats'),
-      country:value(prefix+'Country'),material:value(group?'coMaterial':'fMaterial'),
+      country:value(prefix+'Country'),material:value(group?'coMaterial':source?'proofMaterial':'fMaterial'),
       quantity:group ? String(items.reduce((sum,i)=>sum+i.qty,0)) : qty,
       message:info.filter(Boolean).join(' · '),lang:language(),
-      pageUrl:location.origin+location.pathname+(group?'#shop':product?'#'+el('proofModel').dataset.anchor:'#quote'),
+      pageUrl:location.origin+location.pathname+(group?'#shop':source?'#catalog':product?'#'+el('proofModel').dataset.anchor:'#quote'),
       intentType:group?'Cart':product?'Free Sample':'Quote',items,
       website:form.elements.website.value,
       turnstileToken:form.elements['cf-turnstile-response']?.value||''
@@ -47,7 +54,7 @@ function connectInquiries({ t, language, cart, names, fillMaterials }) {
     const b=payload(form);
     return ['31° · '+b.intentType,...b.items.map(i=>i.model+' × '+i.qty),
       b.material && t('q.lMaterial')+': '+b.material,t('q.lQty')+': '+b.quantity,b.message,
-      b.name,b.country,b.email,b.whatsapp,b.pageUrl].filter(Boolean).join('\n');
+      b.name,b.country,b.email,b.whatsapp,!b.items.length||form===checkout?'':source,b.pageUrl].filter(Boolean).join('\n');
   }
   function reset(form) {
     if (form.matches('[aria-busy=true]')) return;
@@ -56,9 +63,14 @@ function connectInquiries({ t, language, cart, names, fillMaterials }) {
     receipt.querySelector('a').removeAttribute('href');
     form.querySelector('[type=submit]').disabled=false;
   }
-  function open(key='',type='',anchor='') {
+  function open(key='',type='',anchor='',detail='') {
     if (!quote.matches('[aria-busy=true]')) {
-      if(key!==product || type && type!==value('fType')) reset(quote);
+      if(key!==product || type && type!==value('fType') || source!==detail) reset(quote);
+      if(source!==detail)requestMaterial.value='';
+      source=detail;
+      requestMaterial.hidden=!source;
+      material.hidden=!!source;
+      quote.querySelector('label[for="proofMaterial"],label[for="fMaterial"]').htmlFor=source?'proofMaterial':'fMaterial';
       product=key;
       el('proofModel').dataset.anchor=anchor;
       el('proofModel').textContent=key?t(key):'';
@@ -81,7 +93,7 @@ function connectInquiries({ t, language, cart, names, fillMaterials }) {
     const context=trigger.closest('section')?.id;
     const type=trigger.dataset.line || (card?card.dataset.line:trigger.closest('#panelLaser')?'laser':trigger.closest('#panelUV')?'uv':
       ['laser','printing','uv','foil','die'].includes(context)?context:'');
-    open(trigger.dataset.proof,type,card?.id||'machines');
+    open(trigger.dataset.proof,type,card?.id||'machines',trigger.dataset.source);
   });
   el('quoteClose').onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog && (e.clientX<dialog.getBoundingClientRect().left ||
