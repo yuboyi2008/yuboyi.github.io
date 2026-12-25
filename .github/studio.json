@@ -25,5 +25,127 @@
       "2238e7afd641f911cb2d",
       "448894ba7373cfee53a7"
     ]
+  },
+  "216": {
+    "zh": "8025 数码无版烫金机",
+    "digest": "488ddfd6d906e1397b2f2544689cffc014445616ac9d9c5fed48f3187eb250cd",
+    "photos": [],
+    "reference": {
+      "length": "250 mm",
+      "maxThickness": "30 mm",
+      "port": "USB"
+    }
+  },
+  "217": {
+    "zh": "8025d 数码无版烫金机",
+    "digest": "f419fa6f52ab629a83da622f61af830134f03abccc1cde09ba2d58138026ae3c",
+    "photos": [
+      "597765d2e1ff4d0ba182",
+      "42ae37f52da3035f9883"
+    ],
+    "reference": {
+      "height": "350 mm",
+      "port": "USB"
+    },
+    "sameView": true,
+    "packing": "42ae37f52da3035f9883"
+  },
+  "218": {
+    "zh": "360c 数码无版烫金机",
+    "digest": "ff6c6b309e0a83e50be858a5cf8dec2152d90ff27d0a06abca4cccec57d3ccc1",
+    "photos": [
+      "42ae37f52da3035f9883"
+    ],
+    "reference": {
+      "feed": "350 mm",
+      "foil": "252 mm",
+      "port": "USB"
+    },
+    "packing": "42ae37f52da3035f9883"
+  },
+  "219": {
+    "zh": "320 丝带无版烫金机",
+    "digest": "c808ddba59de7f48944610a67fab9b1b7a6d5594f101ed55a47f6bf2ba4cc3f6",
+    "photos": [
+      "56f858ec07dd0c31d36a",
+      "a122ab3d4e7b917f2333",
+      "42ae37f52da3035f9883"
+    ],
+    "reference": {
+      "feed": "40 mm",
+      "foil": "32 mm",
+      "port": "USB"
+    },
+    "sameView": true,
+    "packing": "42ae37f52da3035f9883"
+  },
+  "220": {
+    "zh": "泡袋 烫金机",
+    "digest": "734c829aef7867f5d32632c299318ad467be267fce208d844748c988201cac34",
+    "photos": [
+      "42ae37f52da3035f9883"
+    ],
+    "reference": {
+      "feed": "45–60 mm",
+      "foil": "40–55 mm",
+      "port": "USB"
+    },
+    "packing": "42ae37f52da3035f9883"
+  },
+  "221": {
+    "zh": "3025 烫金机",
+    "digest": "76dc8272c48cca0aa959d3b0679ba6aa173686a3289b7a8dc81163e2f331b47f",
+    "photos": [
+      "4ff28b7add29d4c5a234"
+    ],
+    "reference": {
+      "area": "250 × 300 mm",
+      "port": "USB"
+    }
+  },
+  "294": {
+    "zh": "FA3 数码纺织机",
+    "digest": "d7ba38cd62a956128d2c2df3f2719fb92ff299bc20b17070c1dc2ba8ee69e6da",
+    "photos": [
+      "29b98ba97af9b3cbcf0d"
+    ],
+    "reference": {
+      "port": "USB 2.0",
+      "rip": "RIP"
+    }
+  },
+  "sx60-conveyor-uv-printer": {
+    "zh": "31度SX60导/网带款流水线UV打印机",
+    "digest": "d2f0db1bcc987c50a0939f231d60f6865cf612dff690609d3129610527edfc7d",
+    "photos": [
+      "f0eb581cba7d26de9bf6"
+    ],
+    "reference": {
+      "width": "600 mm",
+      "port": "USB 2.0"
+    }
+  },
+  "225": {
+    "zh": "XZ1900 1.9米写真喷绘机",
+    "digest": "3b76af81698e12a523577364a2acc0e3294c360c88075e769b3ae66f1a99cafc",
+    "photos": [
+      "4db740c3937645a80c04",
+      "85bd89ca8319f9ac7893"
+    ],
+    "reference": {
+      "width": "1,900 mm"
+    },
+    "sameView": true,
+    "packing": "85bd89ca8319f9ac7893"
+  },
+  "75": {
+    "zh": "2030 UV打印机",
+    "digest": "71fc8941b1ab8886176a52fd1593092f627f4ba9cd3c2d834b382f729be943ac",
+    "photos": [
+      "5b9ab638089787088ed5"
+    ],
+    "reference": {
+      "format": "TIFF · JPEG · PDF"
+    }
   }
 }
