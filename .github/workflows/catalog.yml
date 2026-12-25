@@ -1,0 +1,44 @@
+name: 31du product sync
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install catalog reader
+        run: python -m pip install --only-binary=:all: requests==2.32.5 lxml==6.0.2 pillow==12.2.0
+      - name: Compare public CMS with the international catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python .github/catalog_sync.py --apply | tee "$RUNNER_TEMP/catalog.txt"
+          node --check guide.js
+          cat "$RUNNER_TEMP/catalog.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare review branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- guide.js index.html 'assets/guide-*.webp'
+          if git diff --cached --quiet; then
+            echo "No catalog changes. No branch or deployment created." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --check
+          branch="catalog-review-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh official machine records for review"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "[Review catalog changes]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
