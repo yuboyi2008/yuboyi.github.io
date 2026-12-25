@@ -19,7 +19,13 @@ def check(browser,width,lang):
     blocked=[]
     def route(r):
         if r.request.method=='GET' and r.request.url.startswith(origin+'/'):return r.continue_()
-        blocked.append(r.request.method)
+        # The public CDN inserts its metrics loader. Keep it offline, like all external traffic.
+        url=urlparse(r.request.url)
+        if (live and r.request.method=='GET' and r.request.resource_type=='script'
+                and url.scheme=='https' and url.netloc=='static.cloudflareinsights.com'
+                and url.path.startswith('/beacon.min.js/')):
+            return r.abort()
+        blocked.append((r.request.method,url.netloc,url.path))
         r.abort()
     ctx.route('**/*',route)
     p=ctx.new_page()
@@ -55,8 +61,8 @@ def check(browser,width,lang):
         assert loc('[data-key="spec.request"]').count()==1
         assert parse_qs(urlparse(loc('nav a').first.get_attribute('href')).query)['model']==[slug]
         assert slug+'.html' in parse_qs(urlparse(loc('#chat').get_attribute('href')).query)['text'][0]
-        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         p.evaluate("async()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(slug,width,p.evaluate("[...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.className,e.offsetWidth]).slice(0,8)"))
         if slug in ['217','219','218','221','294','sx60-conveyor-uv-printer','75']:
             p.screenshot(path=out/f'{slug}-{width}-{lang}.png',full_page=True)
         buttons=loc('.strip button')
