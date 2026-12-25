@@ -52,7 +52,7 @@ def run(pw):
    images=p.evaluate('''async()=>{const imgs=[...document.images].filter(i=>i.hasAttribute("src"));
    const done=await Promise.allSettled(imgs.map(i=>{i.loading="eager";return i.decode()}));
    return [imgs.length,new Set(imgs.map(i=>i.src)).size,done.filter(x=>x.status==="rejected").length]}''')
-   assert images==[106,104,0],(images,bad)
+   assert images==[114,112,0],(images,bad)
    print('Image decode',images,flush=True)
   def submit(form,parts):
    box=loc(form)

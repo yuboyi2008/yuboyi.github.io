@@ -45,6 +45,18 @@ def generate(s,graph,en):
         manifest['catalogSha256']=public_assets.version(report['catalogSha256'],resources)
     urls=[BASE];outputs={};sections=[[] for x in GROUPS]
     assets=version('product.css'),version('product.js')
+    # Bind each selector tile to the same reviewed slug as the directory.
+    foil={'/products/'+PRODUCT.fullmatch(m['path'])[2]+'.html':m for m in machines if m['group']==4}
+    def tile(match):
+        m=foil[match['path']]
+        img='assets/guide-'+str(m['photo'])+'.webp'
+        with Image.open(img) as im:w,height=im.size
+        return match['link']+f'<img loading="lazy" decoding="async" width="{w}" height="{height}" src="{img}" alt="{h(m["en"])}">'
+    s,n=re.subn(r'(?P<link><a class="model model-detail" href="(?P<path>/products/[^"]+\.html)">)(?:<img [^>]+>)?',tile,s)
+    if n!=8 or len({a.get('href') for a in page.find_class('model-detail')})!=8:raise ValueError('Review foil selector links')
+    assert len(s.encode())<150000
+    if not set(studio.PINS)<=set(PRODUCT.fullmatch(m['path'])[2] for m in machines):
+        raise ValueError('Pinned product removed. Review gallery and linked detail pages.')
     for m in machines:
         slug=PRODUCT.fullmatch(m['path'])[2];en_name=m['en']
         url=BASE+'products/'+slug+'.html';urls.append(url)
@@ -56,6 +68,8 @@ def generate(s,graph,en):
         if slug=='294' or 'UV' not in en_name and m['group']==0:prompt='proc.s1p'
         if m['key']=='shop.sx25t':prompt='models.sx25'
         if note:prompt='studio.'+slug
+        if note and m['facts'] and studio.PINS[slug].get('reference'):
+            raise ValueError('Reconcile new CMS fields before displaying older references for '+slug)
         intro=f'<p data-key="{prompt}">{h(en[prompt])}</p>'
         chat='https://wa.me/8613585759870?text='+quote(en['shop.wamsg'].replace('{name}',en_name)+'\n'+url)
         label=GROUPS[m['group']]
@@ -94,7 +108,7 @@ def generate(s,graph,en):
 {intro}<p class="terms" data-key="q.lede">{h(en['q.lede'])}</p><p hidden id="notice">Language unavailable. Showing English.</p>
 <nav><a data-home data-key="{key}" href="/?model={slug}&amp;action=proof#catalog">{h(en[key])}</a>
 <a data-home data-key="cart.add" href="/?model={slug}&amp;action=cart#catalog">{h(en['cart.add'])}</a></nav><a id="chat" href="{h(chat)}" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a>
-{table}<details><summary data-key="faq.q7">{h(en['faq.q7'])}</summary><p data-key="faq.a7">{h(en['faq.a7'])}</p></details>
+{table}{studio.reference(slug,en)}<details><summary data-key="faq.q7">{h(en['faq.q7'])}</summary><p data-key="faq.a7">{h(en['faq.a7'])}</p></details>
 <details><summary data-key="faq.q2">{h(en['faq.q2'])}</summary><p data-key="faq.a2">{h(en['faq.a2'])}</p></details>
 <details><summary data-key="faq.q3">{h(en['faq.q3'])}</summary><p data-key="faq.a3">{h(en['faq.a3'])}</p></details>
 <details><summary data-key="faq.q4">{h(en['faq.q4'])}</summary><p data-key="faq.a4">{h(en['faq.a4'])}</p></details>

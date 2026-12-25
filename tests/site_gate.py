@@ -47,6 +47,12 @@ assert graph[-1]['@type']=='FAQPage' and len(graph[-1]['mainEntity'])==8
 for question,detail in zip(graph[-1]['mainEntity'],doc.xpath('//section[@id="faq"]/details'),strict=True):
     assert [question['name'],question['acceptedAnswer']['text']]==[d.text_content() for d in detail]
 assert len(list(Path('products').glob('*.html')))==len(machines)
+pins=json.loads(Path('.github/studio.json').read_bytes())
+links=doc.find_class('model-detail')
+assert len(links)==8 and len({a.get('href') for a in links})==8
+for link in links:
+    m=next(m for m in machines if '/products/'+sync.PRODUCT.fullmatch(m['path'])[2]+'.html'==link.get('href'))
+    assert m['group']==4 and link.xpath('./img/@src')==['assets/guide-'+str(m['photo'])+'.webp']
 tables=0
 for m,record in zip(machines,public['machines'],strict=True):
     slug=sync.PRODUCT.fullmatch(m['path'])[2];f='products/'+slug+'.html'
@@ -60,10 +66,13 @@ for m,record in zip(machines,public['machines'],strict=True):
         assert doc.xpath('//details/p[@data-key=$key]',key=k)
     prod=graph[1]
     assert prod['@type']=='Product' and prod['name']==m['en'] and prod['url']==base+f
-    rows=[[c.text_content() for c in row] for row in doc.xpath('//table/tbody/tr')]
+    rows=[[c.text_content() for c in row] for row in doc.xpath('//table[not(@class="ref-config")]/tbody/tr')]
+    ref=pins.get(slug,{}).get('reference',{})
+    assert [(row[0].get('data-key'),row[1].text_content()) for row in doc.xpath('//table[@class="ref-config"]/tbody/tr')]==[('ref.'+k,v) for k,v in ref.items()]
+    if ref:assert not rows and doc.xpath('//a[@data-key="spec.request"]') and doc.xpath('//p[@data-key=$k]',k='studio.'+slug)
     assert rows==[[catalog['terms'].get(t,t) for t in pair] for pair in m['facts'].items()],slug
     assert rows==[[v['name'],v['value']] for v in prod.get('additionalProperty',[])],slug
-    assert bool(rows)==bool(doc.xpath('//table')) and bool(rows)!=bool(doc.xpath('//a[@data-key="spec.request"]'))
+    assert bool(rows)==bool(doc.xpath('//table[not(@class="ref-config")]')) and bool(rows)!=bool(doc.xpath('//a[@data-key="spec.request"]'))
     tables+=bool(rows)
 for f in images:
     with Image.open(f) as im:im.load()
