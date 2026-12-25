@@ -21,6 +21,14 @@
 .guide-machine h3,.guide-links h3{font-size:19px;line-height:1.3;letter-spacing:normal;margin:7px 0 18px;text-align:start}
 .guide-foot{font-size:13px;color:#62626b}
 .guide-foot a{color:#b80016}
+.guide-spec{grid-column:1/-1;margin-block:0 12px;min-inline-size:0}
+.guide-spec summary{font-weight:600;font-size:14px;color:#34343c;cursor:pointer;padding-block:10px;border-block-start:1px solid #e3e3e8}
+.guide-spec summary:hover{color:#b80016}
+.guide-spec table{display:table;border-collapse:collapse;width:100%;table-layout:fixed;margin:0;font-size:14px;text-align:start}
+.guide-spec th,.guide-spec td{padding:8px 6px;line-height:1.5;vertical-align:top;border:0;border-block-start:1px solid #e3e3e8;overflow-wrap:anywhere;text-align:start;white-space:normal}
+.guide-spec th{width:34%;color:#55555e;background:#f7f7f9;font-weight:500}
+.guide-spec td{color:#19191d}
+.guide-products:has(details[open]){align-items:start}
 .guide-row{margin-block-start:auto;gap:8px}
 .guide-row button,.guide-clear,#guideMore{border:1px solid #d8d8de;border-radius:24px;line-height:1.25;color:#19191d;background:white;padding:10px 12px;font-size:14px;font-weight:600;min-block-size:43px;overflow-wrap:anywhere}
 .guide-row button{flex:1;align-self:stretch}
