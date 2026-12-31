@@ -1261,6 +1261,7 @@ function createGuide({t, language, products, add, names}) {
   const $=id=>document.getElementById(id);
   const site='https://www.31du.com', tools='https://ai.31du.com';
   const words=i=>copy[language()][i];
+  const supportTransfer={"zh":"总部转售后","en":"HQ · Ask for after-sales support","ar":"المقر الرئيسي · اطلب خدمة ما بعد البيع","de":"Zentrale · Zum Kundendienst verbinden lassen","es":"Central · Pide el servicio posventa","fa":"دفتر مرکزی · درخواست خدمات پس از فروش","fr":"Siège · Demandez le SAV","it":"Sede centrale · Chiedi il servizio post-vendita","ja":"本社経由でアフターサービスへ","ko":"본사 대표번호 · A/S 연결 요청","ms":"Ibu pejabat · Minta khidmat selepas jualan","nl":"Hoofdkantoor · Vraag naar de serviceafdeling","pl":"Centrala · Poproś o połączenie z serwisem","pt":"Central · Peça o pós-venda","ru":"Главный офис · Попросите соединить с сервисом","th":"สำนักงานใหญ่ · ขอติดต่อฝ่ายบริการหลังการขาย","tr":"Merkez · Satış sonrası desteğe bağlanın","ur":"ہیڈ آفس · بعد از فروخت سروس سے رابطہ کریں","vi":"Trụ sở chính · Yêu cầu nối máy với bộ phận hậu mãi"};
   const lines=['uv','laser','printing','printing','foil'];
   const groups=()=>[t('n.uv'),t('n.laser'),words(11),words(12),t('n.foil')];
   const photo=m=>'assets/guide-'+m.photo+'.webp';
@@ -1358,7 +1359,7 @@ function createGuide({t, language, products, add, names}) {
         [words(23)+' · Windows',tools+'/merchant-pc/'],
         [title('门店收稿','Store inbox'),tools+'/editor-v2/free-design/receive.html'],
         [words(30)+' · WhatsApp',chat('After-sales support')],
-        [words(30)+' · +86 131 7557 8365','tel:+8613175578365']]],
+        [(supportTransfer[language()]||supportTransfer.en)+' · \u2066+86 159 6837 5081\u2069','tel:+8615968375081']]],
       [words(19),[
         [words(19),tools+'/custom/index.html'],
         [words(20),tools+'/editor-v2/tools.html'],
